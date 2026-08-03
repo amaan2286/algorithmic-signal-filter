@@ -44,16 +44,15 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src\filters.cpp src\simulation
 .\signal_filter_demo.exe outputs\filter_comparison.csv
 ```
 
-Create a portfolio-ready figure from the generated CSV (after installing Matplotlib once):
-
-```powershell
-python -m pip install matplotlib
-python scripts\plot_results.py outputs\filter_comparison.csv
-```
+The executable also creates `filter_comparison.svg` beside the CSV. Open this chart in any browser; no Python packages are required.
 
 ## Read the results
 
-The program reports RMSE and MAE against the latent (noise-free) price for EWMA, a fixed-noise Kalman filter, and an adaptive-noise Kalman filter. `plot_results.py` saves a PNG beside the CSV. The adaptive filter reacts after elevated observed-return variance; it is still an illustrative heuristic rather than a claim of optimal parameter estimation.
+The program reports RMSE and MAE against the latent (noise-free) price for EWMA, a fixed-noise Kalman filter, and an adaptive-noise Kalman filter. It also exports an SVG figure beside the CSV. The adaptive filter reacts after elevated observed-return variance; it is still an illustrative heuristic rather than a claim of optimal parameter estimation.
+
+## Experiment notes
+
+I used EWMA as the simple baseline because it is fast and easy to interpret, but its estimate lagged behind the simulated price when the volatility regime changed. The fixed-noise Kalman filter tracked the price more closely by estimating both the price level and its change. I then added the adaptive variant to increase the process-noise covariance after larger observed price changes. In this controlled experiment, that reduced the lag during the shock; the next step is to test whether the same behavior holds when parameters are selected in a walk-forward process on real data.
 
 ## Interview talking points
 
