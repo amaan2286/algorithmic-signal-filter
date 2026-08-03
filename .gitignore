@@ -1,0 +1,5 @@
+*.exe
+build/
+work/
+outputs/*.csv
+__pycache__/
